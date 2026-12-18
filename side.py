@@ -41,6 +41,14 @@ def get_weather(city:str):
     else:
         return "No se pudo obtener el clima en este momento."
 
+def get_facts():
+    fact_url = "https://uselessfacts.jsph.pl/random.json"
+    response = requests.get(fact_url)
+    if response.status_code == 200:
+        return response.json().get("text")
+    else:
+        return "No se pudo obtener un hecho interesante."
+
 def speaking(text:str):
 
     engine.say(text)
@@ -52,6 +60,13 @@ async def tell_weather(ctx, *, ciudad:str):
     weather_sp = translator.translate(weather, src='en', dest='es').text
     await ctx.send(f"El clima en {ciudad} es: {weather_sp} con una temperatura de {temperature}")
     tell = speaking(f"El clima en {ciudad} es: {weather_sp} con una temperatura de {temperature}")
+
+@bot.command(description='Obtiene un hecho interesante')
+async def tell_fact(ctx):
+    fact = get_facts()
+    fact_sp = translator.translate(fact, src='en', dest='es').text
+    await ctx.send(f"Hecho interesante: {fact_sp}")
+    tell = speaking(f"Hecho interesante: {fact_sp}")
 
 
 token = ""

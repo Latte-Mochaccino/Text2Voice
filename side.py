@@ -61,7 +61,7 @@ async def tell_weather(ctx, *, ciudad:str):
     await ctx.send(f"El clima en {ciudad} es: {weather_sp} con una temperatura de {temperature}")
     tell = speaking(f"El clima en {ciudad} es: {weather_sp} con una temperatura de {temperature}")
 
-@bot.command(description='Obtiene el hecho interesante del día (daily) o un hecho aleatorio (random)')
+@bot.command(description='Obtiene el hecho interesante del día (today) o un hecho aleatorio (random)')
 async def tell_fact(ctx, *, type:str):
     fact = get_facts(type)
     fact_sp = translator.translate(fact, src='en', dest='es').text
